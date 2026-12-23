@@ -6,7 +6,7 @@ All notable changes to `lucent-ha`. Versions follow [semver](https://semver.org/
 
 Everything a new card needs. Backwards compatible.
 
-- **New controls**: `lu-switch`, `lu-choice` (wrapping words in a tray; `lu-segmented` stays for equal columns), `lu-setting` (a settings row with busy, waiting and error lines). `lu-button` gains `fill`.
+- **New controls**: `lu-switch`, `lu-choice` (wrapping words in a tray; `lu-segmented` stays for equal columns), `lu-setting` (a settings row with busy, waiting and error lines). `lu-button` gains `fill`, `lu-slider` gains `stack` (label and value above the track, for a slider between settings rows).
 - **`Ops`**: follow a change from tap to the device's answer.
 - **`lucent-ha/harness` and `lucent-card`**: a card's test page (emulated themes, scripted `hass`, layout checks), and `build` (with `--check`), `dev` and `shots` commands. Guide: `docs/new-card.md`.
 - The shared stand-ins and theme data moved from `dev/` to `src/harness/`.
