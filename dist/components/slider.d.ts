@@ -35,6 +35,10 @@ export declare class LuSlider extends LuElement {
             type: BooleanConstructor;
             reflect: boolean;
         };
+        stack: {
+            type: BooleanConstructor;
+            reflect: boolean;
+        };
     };
     value: number;
     min: number;
@@ -44,6 +48,8 @@ export declare class LuSlider extends LuElement {
     /** Shown after the value ("%", "°C", "min"). */
     unit: string;
     disabled: boolean;
+    /** Label and value above the track at every width, in the look of a `lu-setting` row; a long label wraps. */
+    stack: boolean;
     private shown;
     private readonly sendInput;
     constructor();

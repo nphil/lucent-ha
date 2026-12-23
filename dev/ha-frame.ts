@@ -14,7 +14,7 @@
  * Home Assistant's: `hass` and `narrow` come in as properties, `hass-dock-sidebar` goes out as an event. */
 import { LitElement, css, html, type PropertyValues, type TemplateResult } from "lit";
 import type { HomeAssistant } from "../src/ha/types.ts";
-import { MDI_PATHS } from "./mdi-subset.ts";
+import { MDI_PATHS } from "../src/harness/mdi-subset.ts";
 import { PANEL_PREFIX, haNavigate } from "./ha-panel.ts";
 
 interface SidebarItem {

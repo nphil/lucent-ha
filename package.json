@@ -1,6 +1,6 @@
 {
   "name": "lucent-ha",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Lucent design-language toolkit for Home Assistant custom panels and cards: tokens, device profiles, app shell, view stack, sheets, grids, images, states and generic controls (Lit 3).",
   "type": "module",
   "license": "MIT",
@@ -25,9 +25,14 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "lucent-card": "./bin/lucent-card.mjs"
+  },
   "files": [
     "dist",
     "src",
+    "bin",
+    "dev/fonts",
     "docs",
     "LICENSE",
     "LICENSES",
@@ -103,6 +108,10 @@
     "./components": {
       "types": "./dist/components/index.d.ts",
       "default": "./dist/components/index.js"
+    },
+    "./harness": {
+      "types": "./dist/harness/index.d.ts",
+      "default": "./dist/harness/index.js"
     },
     "./package.json": "./package.json"
   }

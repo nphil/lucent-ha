@@ -34,6 +34,7 @@ export class LuButton extends LuElement {
         this.label = "";
         this.loading = false;
         this.disabled = false;
+        this.fill = false;
         this.href = "";
         this.target = "";
         this.type = "button";
@@ -86,6 +87,7 @@ LuButton.properties = {
     label: { type: String },
     loading: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
+    fill: { type: Boolean, reflect: true },
     href: { type: String },
     target: { type: String },
     type: { type: String },
@@ -100,6 +102,10 @@ LuButton.styles = [
       .button { position: relative; text-decoration: none; min-width: var(--lu-target); max-width: 100%; font-family: var(--lu-font); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
       .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .label.masked { color: transparent; }
+      :host([fill]:not([hidden])) { display: flex; width: 100%; }
+      :host([fill]) .button:not(.icon-button) { flex: 1 1 auto; width: 100%; justify-content: center; text-align: center; }
+      :host([fill]) .pill, :host([fill]) .text-button { padding-block: var(--lu-space-2); }
+      :host([fill]) .label { overflow: visible; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
       .pill .icon, .text-button .icon { --lu-icon: 20px; }
       .text-button { gap: var(--lu-space-2); color: var(--lu-ink); }
       .icon-button { color: var(--lu-ink); }

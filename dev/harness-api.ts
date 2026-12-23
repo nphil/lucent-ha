@@ -6,7 +6,7 @@ import type { LucentRegistry } from "../src/define.ts";
 import type { HomeAssistant } from "../src/ha/types.ts";
 import { VERSION } from "../src/version.ts";
 import type { HaFrame } from "./ha-frame.ts";
-import { THEME_NAMES, applyTheme, isThemeName, type ThemeName } from "./ha-theme.ts";
+import { THEME_NAMES, applyTheme, isThemeName, type ThemeName } from "../src/harness/ha-theme.ts";
 import { haNavigate, type HaPanelCustom, type NavigateOptions } from "./ha-panel.ts";
 import type { MockHa } from "./mock-hass.ts";
 import { getPointerMode, setPointerMode, type PointerMode } from "./pointer-override.ts";

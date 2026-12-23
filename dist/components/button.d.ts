@@ -50,6 +50,10 @@ export declare class LuButton extends LuElement {
             type: BooleanConstructor;
             reflect: boolean;
         };
+        fill: {
+            type: BooleanConstructor;
+            reflect: boolean;
+        };
         href: {
             type: StringConstructor;
         };
@@ -70,6 +74,8 @@ export declare class LuButton extends LuElement {
     label: string;
     loading: boolean;
     disabled: boolean;
+    /** Take the whole width of the parent; a long label wraps instead of being cut. */
+    fill: boolean;
     /** Renders a link (`<a>`) instead of a button. */
     href: string;
     target: string;

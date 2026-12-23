@@ -5,20 +5,17 @@
  *   <ha-card>                    surface = `--ha-card-background` / `--card-background-color`, `backdrop-filter: var(--ha-card-backdrop-filter)`,
  *                                shadow, border and radius from the `--ha-card-*` variables. In glass themes the backdrop filter is real, so
  *                                a `position: fixed` element inside a card is positioned against the card, as it is in Home Assistant.
- * Icon artwork comes from dev/mdi-subset.ts; an unknown name draws a dashed box and warns once. */
-import { LitElement, css, html, nothing, svg, type PropertyValues, type TemplateResult } from "lit";
-import { MDI_PATHS } from "./mdi-subset.ts";
-
+ * Icon artwork comes from ./mdi-subset.ts, plus whatever `lucent-card` put in `window.__luIcons`; an unknown name draws a
+ * dimmed question mark and warns once. */
+import { LitElement, css, html, nothing, svg } from "lit";
+import { MDI_PATHS } from "./mdi-subset.js";
 export class HaSvgIcon extends LitElement {
-  static properties = { path: {}, viewBox: { attribute: false } };
-  declare path: string | undefined;
-  declare viewBox: string | undefined;
-
-  protected render(): TemplateResult {
-    return html`<svg viewBox=${this.viewBox || "0 0 24 24"} preserveAspectRatio="xMidYMid meet" focusable="false" role="img" aria-hidden="true">${this.path ? svg`<path d=${this.path}></path>` : nothing}</svg>`;
-  }
-
-  static styles = css`
+    render() {
+        return html `<svg viewBox=${this.viewBox || "0 0 24 24"} preserveAspectRatio="xMidYMid meet" focusable="false" role="img" aria-hidden="true">${this.path ? svg `<path d=${this.path}></path>` : nothing}</svg>`;
+    }
+}
+HaSvgIcon.properties = { path: {}, viewBox: { attribute: false } };
+HaSvgIcon.styles = css `
     :host {
       display: var(--ha-icon-display, inline-flex);
       align-items: center;
@@ -31,48 +28,37 @@ export class HaSvgIcon extends LitElement {
     }
     svg { width: 100%; height: 100%; pointer-events: none; display: block; }
   `;
-}
-
-const warned = new Set<string>();
-
+const warned = new Set();
 export class HaIcon extends LitElement {
-  static properties = { icon: {} };
-  declare icon: string | undefined;
-
-  /** The path for `mdi:name`, or undefined when the harness does not carry that icon (or it is not an mdi icon). */
-  private get path(): string | undefined {
-    const name = this.icon?.startsWith("mdi:") ? this.icon.slice(4) : undefined;
-    return name === undefined ? undefined : MDI_PATHS[name];
-  }
-
-  protected willUpdate(changed: PropertyValues<this>): void {
-    if (changed.has("icon") && this.icon && this.path === undefined && !warned.has(this.icon)) {
-      warned.add(this.icon);
-      console.warn(`ha-icon stand-in: "${this.icon}" is not in dev/mdi-subset.ts. Run: node dev/tools/add-icon.mjs ${this.icon.replace(/^mdi:/, "")}`);
+    /** The path for `mdi:name`, or undefined when the harness does not have that icon (or it is not an mdi icon). */
+    get path() {
+        const name = this.icon?.startsWith("mdi:") ? this.icon.slice(4) : undefined;
+        return name === undefined ? undefined : (MDI_PATHS[name] ?? globalThis.__luIcons?.[name]);
     }
-  }
-
-  protected render(): TemplateResult | typeof nothing {
-    if (!this.icon) return nothing;
-    return html`<ha-svg-icon .path=${this.path ?? MDI_PATHS["help-circle-outline"]} style=${this.path === undefined ? "opacity: .45" : nothing}></ha-svg-icon>`;
-  }
+    willUpdate(changed) {
+        if (changed.has("icon") && this.icon && this.path === undefined && !warned.has(this.icon)) {
+            warned.add(this.icon);
+            console.warn(`ha-icon stand-in: no artwork for "${this.icon}". A card: add @mdi/js to its devDependencies. The toolkit: node dev/tools/add-icon.mjs ${this.icon.replace(/^mdi:/, "")}`);
+        }
+    }
+    render() {
+        if (!this.icon)
+            return nothing;
+        return html `<ha-svg-icon .path=${this.path ?? MDI_PATHS["help-circle-outline"]} style=${this.path === undefined ? "opacity: .45" : nothing}></ha-svg-icon>`;
+    }
 }
-
+HaIcon.properties = { icon: {} };
 export class HaCard extends LitElement {
-  static properties = { header: {}, raised: { type: Boolean, reflect: true } };
-  declare header: string | undefined;
-  declare raised: boolean;
-
-  constructor() {
-    super();
-    this.raised = false;
-  }
-
-  protected render(): TemplateResult {
-    return html`${this.header ? html`<h1 class="card-header">${this.header}</h1>` : nothing}<slot></slot>`;
-  }
-
-  static styles = css`
+    constructor() {
+        super();
+        this.raised = false;
+    }
+    render() {
+        return html `${this.header ? html `<h1 class="card-header">${this.header}</h1>` : nothing}<slot></slot>`;
+    }
+}
+HaCard.properties = { header: {}, raised: { type: Boolean, reflect: true } };
+HaCard.styles = css `
     :host {
       background: var(--ha-card-background, var(--card-background-color, white));
       -webkit-backdrop-filter: var(--ha-card-backdrop-filter, none);
@@ -99,4 +85,3 @@ export class HaCard extends LitElement {
       letter-spacing: -0.012em;
     }
   `;
-}

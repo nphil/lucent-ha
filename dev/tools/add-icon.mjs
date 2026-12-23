@@ -1,4 +1,4 @@
-/** Adds Material Design Icons to dev/mdi-subset.ts, the icons the harness's `ha-icon` stand-in can draw.
+/** Adds Material Design Icons to src/harness/mdi-subset.ts, the icons the harness's `ha-icon` stand-in can draw.
  *
  *   node dev/tools/add-icon.mjs bird cctv weather-night        (names as in `mdi:bird`, without the prefix; needs internet)
  *
@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const FILE = join(dirname(fileURLToPath(import.meta.url)), "..", "mdi-subset.ts");
+const FILE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "src", "harness", "mdi-subset.ts");
 const VERSION = "7.4.47";
 const names = process.argv.slice(2).map((name) => name.replace(/^mdi:/, ""));
 if (names.length === 0) {

@@ -6,14 +6,14 @@
  *   lightCss    every `html { --var: value }` default block, as plain CSS (the page stylesheet Home Assistant ships)
  *   darkVars    the variables Home Assistant sets inline on <html> when dark mode is on, before the theme's own
  *   derivedVars the defaults that point at other variables with var(...): re-applied inline with every custom theme
- * The harness (dev/ha-theme.ts) replays them in that order, so a theme switch behaves like the real thing. */
+ * The harness (src/harness/ha-theme.ts) replays them in that order, so a theme switch behaves like the real thing. */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REF = process.argv[2] ?? "20260826.7";
 const RAW = `https://raw.githubusercontent.com/home-assistant/frontend/${REF}/src/resources/theme`;
-const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "fixtures", "ha-defaults.json");
+const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "src", "harness", "fixtures", "ha-defaults.json");
 
 /** Every exported `css` block of a Home Assistant style file, by export name (template placeholders dropped). */
 async function cssBlocks(path) {

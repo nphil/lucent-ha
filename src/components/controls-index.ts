@@ -8,6 +8,10 @@ export type { LuSegmentOption } from "./segmented.ts";
 export { LuStepper } from "./stepper.ts";
 export { LuSlider } from "./slider.ts";
 export { LuHoldButton } from "./hold-button.ts";
+export { LuSwitch } from "./switch.ts";
+export { LuChoice } from "./choice.ts";
+export type { LuChoiceOption } from "./choice.ts";
+export { LuSetting } from "./setting.ts";
 export { applyKey, atLimit, clampToStep, decimalsFor, formatNumber, formatValueText, keyAction, nextValue, repeatDelayMs } from "./stepper-model.ts";
 export type { StepRange } from "./stepper-model.ts";
 export { sliderExternal, sliderGrabbed, sliderMoved, sliderReleased, valueToFraction } from "./slider-model.ts";
@@ -17,8 +21,8 @@ export type { HoldConfig, HoldPhase, HoldState } from "./hold-model.ts";
 
 declare global {
   interface HTMLElementEventMap {
-    /** Segmented: the chosen option's value (string). Stepper and slider: the number. */
-    "lu-change": CustomEvent<{ value: string | number }>;
+    /** Segmented and choice: the chosen option's value (string). Stepper and slider: the number. Switch: on or off. */
+    "lu-change": CustomEvent<{ value: string | number | boolean }>;
     /** Slider, while dragging. */
     "lu-input": CustomEvent<{ value: number }>;
     "lu-confirm": CustomEvent<{ via: "hold" | "button" }>;

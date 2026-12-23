@@ -29,6 +29,7 @@ export class LuSlider extends LuElement {
     label: { type: String },
     unit: { type: String },
     disabled: { type: Boolean, reflect: true },
+    stack: { type: Boolean, reflect: true },
   };
 
   declare value: number;
@@ -39,6 +40,8 @@ export class LuSlider extends LuElement {
   /** Shown after the value ("%", "°C", "min"). */
   declare unit: string;
   declare disabled: boolean;
+  /** Label and value above the track at every width, in the look of a `lu-setting` row; a long label wraps. */
+  declare stack: boolean;
 
   private shown: SliderShown;
   private readonly sendInput: Throttled<[number]>;
@@ -50,6 +53,7 @@ export class LuSlider extends LuElement {
     this.max = 100;
     this.step = 1;
     this.label = "";
+    this.stack = false;
     this.unit = "";
     this.disabled = false;
     this.shown = { value: 0, dragging: false };
@@ -155,6 +159,10 @@ export class LuSlider extends LuElement {
         .control { grid-column: 2; grid-row: 1; }
         .value { grid-column: 3; grid-row: 1; }
       }
+      :host([stack]) .slider { grid-template-columns: minmax(0, 1fr) auto; font: 400 var(--lu-type-body)/1.3 var(--lu-font); }
+      :host([stack]) .name { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+      :host([stack]) .control { grid-column: 1 / -1; grid-row: 2; }
+      :host([stack]) .value { grid-column: 2; grid-row: 1; font-weight: 600; }
       @media (forced-colors: active) { .track { border: 1px solid CanvasText; } .fill { background: Highlight; } input::-webkit-slider-thumb { background: ButtonFace; } }
     `,
   ];

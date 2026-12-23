@@ -25,8 +25,10 @@ Kestrel (cameras and wildlife) is the first app built on it. Other apps adopt it
 ## Quick start
 
 ```sh
-npm install lit github:nphil/lucent-ha#v0.1.1
+npm install lit github:nphil/lucent-ha#v0.2.0
 ```
+
+Building a Lovelace card from nothing? Follow [`docs/new-card.md`](docs/new-card.md): four files and three commands (build, test page, screenshots).
 
 The package ships plain ES modules plus type declarations (`dist/`), so your own esbuild bundles it (and drops what you do not use). Lit is a peer dependency.
 
@@ -78,7 +80,7 @@ const lu = defineElements("aquarium", [LuButton, LuChip]);   // <aquarium-lu-but
 
 Measured with esbuild (minified, Lit included): the whole toolkit is about 52 KB gzipped, a lean consumer with just a button and a chip about 13 KB (`scripts/consumer-test.mjs` prints both).
 
-Every area is also importable on its own: `lucent-ha/ha`, `/tokens`, `/shell`, `/view`, `/sheet`, `/grid`, `/state`, `/image`, `/audio`, `/components`, `/core`.
+Every area is also importable on its own: `lucent-ha/ha`, `/tokens`, `/shell`, `/view`, `/sheet`, `/grid`, `/state`, `/image`, `/audio`, `/components`, `/core`. `lucent-ha/harness` is the test page of a card (never part of its bundle).
 
 ## What is inside
 
@@ -91,7 +93,9 @@ Every area is also importable on its own: `lucent-ha/ha`, `/tokens`, `/shell`, `
 | **Sheet and toast** | One sheet for panels and cards (Home Assistant's own adaptive dialog when it exists, a native top-layer dialog otherwise), swipe down, Back/Escape/scrim/button, no soft keyboard on touch, side pane on wide screens; toast with Undo | [sheet](docs/api/sheet.md) |
 | **Grid, states, section, row** | Container-driven grids with per-kind tile sizes, static skeletons, empty / error / stale states, titled sections, rows | [content](docs/api/content.md) |
 | **Images and audio** | Aspect-box images with one shared observer and sized URLs, thumbnail rail with an "N and a half" peek, inline audio player (one recording at a time) and list | [media](docs/api/media.md) |
-| **Controls** | Button, chip / badge (incl. evidence badges), segmented, stepper, slider, hold-to-confirm with a tap fallback | [controls](docs/api/controls.md) |
+| **Controls** | Button, chip / badge (incl. evidence badges), segmented, stepper, slider, hold-to-confirm with a tap fallback, switch, choice, setting row | [controls](docs/api/controls.md) |
+| **Following changes** | `Ops`: show a change at once, confirm it from the state or take it back with the reason | [controls](docs/api/controls.md#following-a-change-ops) |
+| **Card tools** | `lucent-card build / dev / shots` and `lucent-ha/harness`: a card's bundle, test page, screenshots and layout checks | [new card](docs/new-card.md) |
 | **Dev harness** | A copy of Home Assistant's frame (sidebar, drawer, panel area, four real themes, nine screen sizes), a specimen of every element, screenshot and perf tools | [harness](docs/harness.md), [perf](docs/perf.md) |
 
 ## How it fits into Home Assistant
@@ -150,7 +154,7 @@ Press feedback <= 50 ms; cached tab switch first paint <= 100 ms and stable <= 3
 
 ## Versions and releases
 
-Semver; every release is a tag `vX.Y.Z` with GitHub Release notes and `CHANGELOG.md`. Apps pin the tag (`"lucent-ha": "github:nphil/lucent-ha#v0.1.1"`). One prefix means one toolkit version per page: give every app its own prefix. `dist/` is committed so a git install needs no build step; `npm run build` regenerates it.
+Semver; every release is a tag `vX.Y.Z` with GitHub Release notes and `CHANGELOG.md`. Apps pin the tag (`"lucent-ha": "github:nphil/lucent-ha#v0.2.0"`). One prefix means one toolkit version per page: give every app its own prefix. `dist/` is committed so a git install needs no build step; `npm run build` regenerates it.
 
 ## Licences
 

@@ -1,6 +1,6 @@
-# Controls: button, chip, segmented, stepper, slider, hold-button
+# Controls: button, chip, segmented, stepper, slider, hold-button, switch, choice, setting
 
-Six small controls for everything a user presses, chooses or adjusts. All of them are 48px targets (64px on smart displays), follow the Home Assistant theme live (flat and glass), show press feedback within one frame, have a visible keyboard focus, and honour reduced motion. Tags are `<prefix>-lu-button`, `-chip`, `-segmented`, `-stepper`, `-slider`, `-hold-button` (the examples use the prefix `app`).
+Nine small controls for everything a user presses, chooses or adjusts. All of them are 48px targets (64px on smart displays), follow the Home Assistant theme live (flat and glass), show press feedback within one frame, have a visible keyboard focus, and honour reduced motion. Tags are `<prefix>-lu-button`, `-chip`, `-segmented`, `-stepper`, `-slider`, `-hold-button`, `-switch`, `-choice`, `-setting` (the examples use the prefix `app`).
 
 Register what you use with `defineElements("app", [LuButton, LuChip, LuSegmented, LuStepper, LuSlider, LuHoldButton])`; `LuHoldButton` brings `LuButton` with it. Sizes, colours and spacing come from the `--lu-*` tokens of the surrounding root (`lu-root`, `lu-app-shell`); the controls declare none of their own. The controls use only these properties: `--lu-target`, `--lu-row`, the `--lu-material-*` washes, `--lu-glass-raised`, `--lu-edge*`, `--lu-accent*`, `--lu-ink*`, `--lu-danger/warning/positive/info/live`, `--lu-reading`, `--lu-canvas`, `--lu-focus-*`, `--lu-motion-*`, `--lu-radius-*`, `--lu-space-*`, `--lu-type-*`.
 
@@ -21,7 +21,9 @@ One element for every button look. It draws a real `<button>` (or a link) inside
 | `href`, `target` | text | Renders a link instead (`rel="noopener noreferrer"` is added for `_blank`) |
 | `type` | `button` (default), `submit`, `reset` | What a click does to an enclosing `<form>` |
 
-`element.click()` behaves like a click on the button and respects `disabled` / `loading`. To stretch a button, give the host `display: flex`.
+| `fill` | boolean | The button takes the whole width of its row, content centred; a long label wraps to more lines (never cut) and the button grows |
+
+`element.click()` behaves like a click on the button and respects `disabled` / `loading`.
 
 ```html
 <app-lu-button kind="primary" icon="mdi:content-save" label="Save"></app-lu-button>
@@ -101,6 +103,8 @@ Event: `lu-change` with `detail: { value }` (a number), on **every** step includ
 
 ## `lu-slider`
 
+`stack` (Boolean) keeps label and value above the track at every width, lets a long label wrap and matches the text of `lu-setting`: use it for a slider between settings rows.
+
 A native range input underneath (keyboard, screen readers and touch behave as the platform does), a 6px recessed track with a filled part, an isolated thumb, and a full 48px (64px on smart displays) hit area. A vertical swipe that starts on it still scrolls the page. In a container 480px or wider the label, track and value share one row; narrower, the label and value sit above the track.
 
 | Attribute | Default | Meaning |
@@ -153,6 +157,73 @@ Event: `lu-confirm` with `detail: { via: "hold" | "button" }`. Set `busy` while 
   });
 </script>
 ```
+
+## `lu-switch`
+
+On or off, taking effect at once. A 52x32 track with a full-size hit area; on is the accent track with a tick on the thumb.
+
+| Attribute | Meaning |
+|---|---|
+| `checked` | On. Flips at once on a click, Space or Enter |
+| `busy` | The change is on its way: `aria-busy`, clicks are ignored, the thumb breathes (steady under reduced motion) |
+| `disabled` | |
+| `label` | The accessible name (the switch shows no text; put it in a `lu-setting` or next to your own) |
+
+Event: `lu-change` with `detail: { value }` (a boolean).
+
+In a Lit template bind with `live()` (`lit/directives/live.js`), `.checked=${live(on)}`, so that taking a refused change back is applied even when `on` is what you rendered last. The same goes for `lu-choice`'s `value`.
+
+## `lu-choice`
+
+One of a few words: a recessed tray in which the picked option is raised. Options are as wide as their words and wrap to a second row; nothing is clipped, scrolled or turned into a menu. One tab stop; the arrow keys, Home and End change the choice.
+
+**Which one:** use `lu-choice` in cards, settings rows and forms, where the options are words of different lengths (five short ones fit 288px). Use `lu-segmented` for equal columns across a panel (a time range, a view), where counts or a `<select>` on narrow screens are wanted.
+
+| Property | Meaning |
+|---|---|
+| `options` | `{ value, label, icon? }[]` (a property) |
+| `value` | The picked value. Follows the pick at once |
+| `label` | Names the group for screen readers |
+| `disabled` | boolean |
+| `busy` | A change is on its way: `aria-busy`, picks are ignored |
+| `as` | `radio` (default) or `tab`, when the choice switches what is shown below |
+
+Event: `lu-change` with `detail: { value }` (a string).
+
+## `lu-setting`
+
+One row of a settings list: heading and optional detail, the control (default slot) at its end. Words wrap and are never cut. With `stack`, or when the row is narrower than 300px, the control goes below at full width.
+
+| Attribute | Meaning |
+|---|---|
+| `heading`, `detail` | The words on the left |
+| `stack` | Control below, full width (for `lu-slider`, `lu-choice`) |
+| `busy` | A small spinner before the control |
+| `error` | A line below with an alert icon (`role="alert"`) |
+| `waiting` | A quiet line with a clock icon (`role="status"`), for a change the device takes over later |
+
+The row draws its own surface (`--lu-tile`). Give the control its own `label`: the heading is not its accessible name.
+
+```html
+<app-lu-setting heading="Child lock" detail="The buttons on the device do nothing">
+  <app-lu-switch label="Child lock"></app-lu-switch>
+</app-lu-setting>
+```
+
+With `Ops` (below): `?busy=${ops.pending("lock")} error=${ops.error("lock")}` and `.checked=${live(ops.shown("lock", reported))}`.
+
+## Following a change: `Ops`
+
+`import { Ops } from "lucent-ha"` (or `lucent-ha/state`). Shows a change at once, waits for the device to confirm it, and takes it back with the reason if it fails. No DOM.
+
+```ts
+ops = new Ops({ changed: () => this.requestUpdate() });   // options: explain(error), echoMs (12000), refused
+ops.run("lock", true, () => hass.callService(...), () => isLocked());   // echo optional: without it success settles
+ops.settle();    // whenever the states changed
+ops.dispose();   // when the card leaves the page
+```
+
+`shown(key, real)` is the value to draw, `busy(key)` the call is under way, `pending(key)` under way or waiting for the state, `error(key)` why it failed, `get`, `clear`, `fail`. A later `run` for the same key replaces the earlier one. The echo is compared with `===`.
 
 ## Pure helpers
 

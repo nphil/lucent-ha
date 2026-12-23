@@ -15,7 +15,7 @@ import {
 import type {
   HaRoute, HomeAssistant, LuAppShell, LuDestination, LuNav, LuNavigateDetail, LuViewEventDetail, LuViewStack, ToastOptions,
 } from "../../src/index.ts";
-import { MDI_PATHS } from "../mdi-subset.ts";
+import { MDI_PATHS } from "../../src/harness/mdi-subset.ts";
 import type { Scenario } from "../scenario-types.ts";
 import { backend, errorText } from "./panel/data.ts";
 import { installDriver } from "./panel/driver.ts";
@@ -36,7 +36,7 @@ import { visitPage } from "./panel/visit-page.ts";
 /** An icon as raw SVG path data: no icon font and no Home Assistant needed (the other icons are `mdi:` names, which Home Assistant draws). */
 function iconPath(name: string): string {
   const path = MDI_PATHS[name];
-  if (!path) throw new Error(`dev/mdi-subset.ts has no icon "${name}"`);
+  if (!path) throw new Error(`src/harness/mdi-subset.ts has no icon "${name}"`);
   return path;
 }
 

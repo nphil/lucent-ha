@@ -1,11 +1,23 @@
 import { html } from "lit";
 import type { Specimen } from "../specimen-types.ts";
 
-/** Specimens of the controls slice: button, chip, segmented, stepper, slider, hold-button. */
+/** Specimens of the controls slice: button, chip, segmented, stepper, slider, hold-button, switch, choice, setting. */
 
 const caption = (text: string) => html`<p style="margin:var(--lu-space-4) 0 var(--lu-space-2);color:var(--lu-ink-2);font:600 var(--lu-type-caption)/1.3 var(--lu-font);text-transform:uppercase;letter-spacing:.04em">${text}</p>`;
 const row = "display:flex;flex-wrap:wrap;gap:var(--lu-space-2);align-items:center";
 
+const MODES = [
+  { value: "quiet", label: "Quiet" },
+  { value: "auto", label: "Auto" },
+  { value: "boost", label: "Boost" },
+  { value: "max", label: "Max" },
+  { value: "off", label: "Off" },
+];
+const PLACES = [
+  { value: "all", label: "Whole home", icon: "mdi:home" },
+  { value: "rooms", label: "Selected rooms" },
+  { value: "zone", label: "Marked zone" },
+];
 const PHOTO = "linear-gradient(135deg,#3b6b4a 0%,#c9b27c 45%,#4a5c8a 100%)";
 
 const TIME_RANGES = [
@@ -197,6 +209,57 @@ export const specimens: Specimen[] = [
       <spec-lu-hold-button label="Hold to switch" busy></spec-lu-hold-button>
       ${caption("Disabled")}
       <spec-lu-hold-button label="Hold to switch" disabled></spec-lu-hold-button>
+    </div>`,
+  },
+  {
+    id: "button-fill",
+    title: "Button: fill (whole width, long labels wrap)",
+    group: "controls",
+    render: () => html`<div data-spec="button-fill" style="display:grid;gap:var(--lu-space-2)">
+      <spec-lu-button fill kind="primary" icon="mdi:content-save" label="Save"></spec-lu-button>
+      <spec-lu-button fill label="Send the robot back to the dock and empty the bin"></spec-lu-button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--lu-space-2)">
+        <spec-lu-button fill label="Keep"></spec-lu-button>
+        <spec-lu-button fill kind="danger" label="Replace the saved map"></spec-lu-button>
+      </div>
+    </div>`,
+  },
+  {
+    id: "switch",
+    title: "Switch: off, on, busy, disabled",
+    group: "controls",
+    render: () => html`<div data-spec="switch" style=${row}>
+      <spec-lu-switch label="Off"></spec-lu-switch>
+      <spec-lu-switch label="On" checked></spec-lu-switch>
+      <spec-lu-switch label="Turning on" checked busy></spec-lu-switch>
+      <spec-lu-switch label="Unavailable" disabled></spec-lu-switch>
+      <spec-lu-switch label="Unavailable, on" checked disabled></spec-lu-switch>
+    </div>`,
+  },
+  {
+    id: "choice",
+    title: "Choice: five short, icons, wrapping, busy, disabled, tabs",
+    group: "controls",
+    render: () => html`<div data-spec="choice" style="display:grid;gap:var(--lu-space-3)">
+      <spec-lu-choice label="Mode" .options=${MODES} value="auto"></spec-lu-choice>
+      <spec-lu-choice label="Where" .options=${PLACES} value="rooms"></spec-lu-choice>
+      <div style="max-width:220px"><spec-lu-choice label="Where (narrow)" .options=${PLACES} value="zone"></spec-lu-choice></div>
+      <spec-lu-choice label="Mode (busy)" .options=${MODES} value="boost" busy></spec-lu-choice>
+      <spec-lu-choice label="Mode (unavailable)" .options=${MODES} value="quiet" disabled></spec-lu-choice>
+      <spec-lu-choice label="View" as="tab" .options=${TIME_RANGES} value="day"></spec-lu-choice>
+    </div>`,
+  },
+  {
+    id: "setting",
+    title: "Setting: rows with a control, busy, waiting, error, stacked",
+    group: "controls",
+    render: () => html`<div data-spec="setting" style="display:grid;gap:var(--lu-space-2)">
+      <spec-lu-setting heading="Child lock" detail="The buttons on the device do nothing"><spec-lu-switch label="Child lock"></spec-lu-switch></spec-lu-setting>
+      <spec-lu-setting heading="Cloud" busy><spec-lu-switch label="Cloud" checked busy></spec-lu-switch></spec-lu-setting>
+      <spec-lu-setting heading="Do not disturb" waiting="It takes this over as soon as it is done."><spec-lu-switch label="Do not disturb" checked></spec-lu-switch></spec-lu-setting>
+      <spec-lu-setting heading="Status light" error="That didn't take. Try again."><spec-lu-switch label="Status light"></spec-lu-switch></spec-lu-setting>
+      <spec-lu-setting heading="Cleaning mode" stack><spec-lu-choice label="Cleaning mode" .options=${MODES} value="auto"></spec-lu-choice></spec-lu-setting>
+      <div style="max-width:280px"><spec-lu-setting heading="A long setting name that has to wrap onto more lines" detail="Narrow rows put the control below."><spec-lu-button fill label="Reset"></spec-lu-button></spec-lu-setting></div>
     </div>`,
   },
 ];

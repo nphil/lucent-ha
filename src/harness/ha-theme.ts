@@ -9,8 +9,8 @@
  *      set are removed.                                                                              -> applyTheme()
  *   3. <html> gets the theme's `primary-background-color` as its background.
  * The theme data is real: Neumorphism (flat) and Frosted Glass (glass) as served by this Home Assistant's
- * `frontend/get_themes` (dev/fixtures/themes.json); the defaults come from the frontend source
- * (dev/fixtures/ha-defaults.json, refreshed with dev/tools/vendor-ha-defaults.mjs). */
+ * `frontend/get_themes` (src/harness/fixtures/themes.json); the defaults come from the frontend source
+ * (src/harness/fixtures/ha-defaults.json, refreshed with dev/tools/vendor-ha-defaults.mjs). */
 import defaults from "./fixtures/ha-defaults.json";
 import fixture from "./fixtures/themes.json";
 

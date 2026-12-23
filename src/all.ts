@@ -2,7 +2,7 @@ import type { LuElementClass } from "./core/element.ts";
 import { defineElements } from "./define.ts";
 import type { LucentRegistry } from "./define.ts";
 import { LuAudioList, LuAudioPlayer } from "./audio/index.ts";
-import { LuButton, LuChip, LuHoldButton, LuRow, LuSegmented, LuSlider, LuStepper } from "./components/index.ts";
+import { LuButton, LuChip, LuChoice, LuHoldButton, LuRow, LuSegmented, LuSetting, LuSlider, LuStepper, LuSwitch } from "./components/index.ts";
 import { LuGrid } from "./grid/index.ts";
 import { LuImage, LuMediaRail } from "./image/index.ts";
 import { LuAppShell, LuNav, LuRoot } from "./shell/index.ts";
@@ -15,6 +15,7 @@ export const ALL_ELEMENTS: readonly LuElementClass[] = [
   LuRoot, LuAppShell, LuNav, LuViewStack, LuSheet, LuToast,
   LuGrid, LuState, LuSection, LuRow, LuImage, LuMediaRail, LuAudioPlayer, LuAudioList,
   LuButton, LuChip, LuSegmented, LuStepper, LuSlider, LuHoldButton,
+  LuSwitch, LuChoice, LuSetting,
 ] as unknown as readonly LuElementClass[];
 
 export interface DefineLucentOptions {

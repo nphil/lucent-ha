@@ -12,8 +12,8 @@ import type { HaRoute, HomeAssistant } from "../src/ha/types.ts";
 import type { ProfileState } from "../src/tokens/profile-model.ts";
 import { deviceFor } from "./devices.ts";
 import type { LuHarness, SafeInsets } from "./harness-api.ts";
-import { THEME_NAMES, describeTheme } from "./ha-theme.ts";
-import { MDI_PATHS } from "./mdi-subset.ts";
+import { THEME_NAMES, describeTheme } from "../src/harness/ha-theme.ts";
+import { MDI_PATHS } from "../src/harness/mdi-subset.ts";
 import type { PointerMode } from "./pointer-override.ts";
 import type { Specimen, SpecimenContext } from "./specimen-types.ts";
 

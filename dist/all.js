@@ -1,6 +1,6 @@
 import { defineElements } from "./define.js";
 import { LuAudioList, LuAudioPlayer } from "./audio/index.js";
-import { LuButton, LuChip, LuHoldButton, LuRow, LuSegmented, LuSlider, LuStepper } from "./components/index.js";
+import { LuButton, LuChip, LuChoice, LuHoldButton, LuRow, LuSegmented, LuSetting, LuSlider, LuStepper, LuSwitch } from "./components/index.js";
 import { LuGrid } from "./grid/index.js";
 import { LuImage, LuMediaRail } from "./image/index.js";
 import { LuAppShell, LuNav, LuRoot } from "./shell/index.js";
@@ -12,6 +12,7 @@ export const ALL_ELEMENTS = [
     LuRoot, LuAppShell, LuNav, LuViewStack, LuSheet, LuToast,
     LuGrid, LuState, LuSection, LuRow, LuImage, LuMediaRail, LuAudioPlayer, LuAudioList,
     LuButton, LuChip, LuSegmented, LuStepper, LuSlider, LuHoldButton,
+    LuSwitch, LuChoice, LuSetting,
 ];
 /** Registers the whole toolkit as `<prefix>-lu-<name>` and returns the registry (`lu.tag("sheet")`). Safe to call
  * twice (existing tags are left alone). Never registers a bare `lu-*` or any `ha-*` tag. */

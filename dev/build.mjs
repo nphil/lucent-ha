@@ -4,7 +4,7 @@
  *
  * What goes in, found by looking at the folders (nothing to register by hand):
  *   - the toolkit: every src/<area>/index.ts barrel (for an area without one, each of its files) and src/index.ts;
- *     the harness registers every element class they export as `spec-lu-<name>`;
+ *     the harness registers every element class they export as `spec-lu-<name>` (src/harness/ is the card test page, not toolkit elements);
  *   - dev/specimens/*.ts   (each exports `specimens: Specimen[]`)
  *   - dev/scenarios/*.ts   (each exports `scenario: Scenario`)
  * A file that does not build yet (a sibling slice is half-way through writing it) is LEFT OUT and reported here and on the page, so one
@@ -26,7 +26,7 @@ const tsFiles = (dir) => (existsSync(dir) ? readdirSync(dir).filter((file) => fi
 /** Everything that may go into the page, each independently buildable: { kind, name, file }. */
 function discover() {
   const found = [];
-  for (const area of readdirSync(SRC, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()) {
+  for (const area of readdirSync(SRC, { withFileTypes: true }).filter((entry) => entry.isDirectory() && entry.name !== "harness").map((entry) => entry.name).sort()) {
     const barrel = join(SRC, area, "index.ts");
     if (existsSync(barrel)) found.push({ kind: "toolkit", name: area, file: barrel });
     else for (const { file, base } of tsFiles(join(SRC, area))) found.push({ kind: "toolkit", name: `${area}/${base}`, file });

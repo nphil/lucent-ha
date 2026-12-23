@@ -1,5 +1,7 @@
 # The dev harness
 
+This page is the toolkit's own harness. A card gets a smaller one from `lucent-ha/harness` and the `lucent-card` command: see [`new-card.md`](new-card.md). The Home Assistant themes and the `ha-card` / `ha-icon` stand-ins are shared, in `src/harness/`.
+
 A web page that shows every lucent-ha element inside a copy of Home Assistant's own frame (sidebar, drawer, panel area, theme), in four
 themes and nine screen sizes, so a change can be looked at before it goes anywhere near the real Home Assistant. Everybody uses the same
 page: `http://127.0.0.1:4180/harness.html`.
@@ -85,7 +87,7 @@ Each specimen sits in its own labelled cell inside `<spec-lu-root>` (tokens, pro
 card, `"full"` as a whole-width panel. `setup(cell, ctx)` runs once after the first render for states that need an interaction. A file that does
 not build is left out and shown in a red banner on the page; one that throws while rendering shows the error in its own cell.
 
-Icons: `<ha-icon icon="mdi:bird">` is a stand-in that draws the paths in `dev/mdi-subset.ts`. A missing icon logs the exact command to add it:
+Icons: `<ha-icon icon="mdi:bird">` is a stand-in that draws the paths in `src/harness/mdi-subset.ts`. A missing icon logs the exact command to add it:
 `node dev/tools/add-icon.mjs bird`.
 
 ## Adding a scenario
@@ -132,14 +134,14 @@ From `home-assistant-main`, `ha-drawer`, `ha-panel-custom`, `ha-menu-button` and
 | `serve.mjs` | the static server (no-store, source maps, panel routes fall back to the page) |
 | `build.mjs` | bundles `harness.ts` with esbuild; finds the toolkit, `specimens/*.ts` and `scenarios/*.ts` by looking at the folders; leaves out what does not build |
 | `harness.html`, `harness.ts` | the page and its start-up (what the `home-assistant` root element does) |
-| `ha-theme.ts`, `fixtures/*.json` | Home Assistant's theme application; real theme data and default variables |
-| `ha-frame.ts`, `ha-panel.ts`, `ha-standins.ts`, `ha-dialog-standin.ts` | the frame, `ha-panel-custom`, `ha-icon` / `ha-card`, the optional `ha-adaptive-dialog` |
+| `../src/harness/ha-theme.ts`, `../src/harness/fixtures/*.json` | Home Assistant's theme application; real theme data and default variables |
+| `ha-frame.ts`, `ha-panel.ts`, `../src/harness/ha-standins.ts`, `ha-dialog-standin.ts` | the frame, `ha-panel-custom`, `ha-icon` / `ha-card`, the optional `ha-adaptive-dialog` |
 | `mock-hass.ts`, `harness-api.ts` | the scripted `hass`, and `window.__lu` with the URL parameters |
 | `specimen-page.ts` | the toolbar, environment cells and the specimen cells |
 | `pointer-override.ts` | `?pointer=` |
 | `devices.json` | the nine sizes (phone 390x844 ... QHD 2560x1440) |
 | `lib/browser.mjs`, `shot.mjs`, `screenshots.mjs` | the browser tools (shared Chromium, one tab, always closed) |
-| `mdi-subset.ts`, `tools/add-icon.mjs`, `fonts/` | icon paths (Apache-2.0), Roboto (SIL OFL) |
+| `../src/harness/mdi-subset.ts`, `tools/add-icon.mjs`, `fonts/` | icon paths (Apache-2.0), Roboto (SIL OFL) |
 | `tools/vendor-ha-defaults.mjs` | refreshes `fixtures/ha-defaults.json` from the Home Assistant frontend source |
 
 `dev/dist/` and `dev/out/` are build output and scratch space (git-ignored).

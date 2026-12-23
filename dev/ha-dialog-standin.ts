@@ -11,7 +11,7 @@
  * Colours come from the dialog variables themes set: --ha-dialog-surface-background, --ha-dialog-border-radius, --dialog-box-shadow,
  * --mdc-dialog-scrim-color, --ha-dialog-scrim-backdrop-filter. */
 import { LitElement, css, html, nothing, type PropertyValues, type TemplateResult } from "lit";
-import { MDI_PATHS } from "./mdi-subset.ts";
+import { MDI_PATHS } from "../src/harness/mdi-subset.ts";
 
 const ADAPTIVE_QUERY = "(max-width: 870px), (max-height: 500px)";
 const WIDTHS = { small: "320px", medium: "580px", large: "1024px", full: "100vw" } as const;

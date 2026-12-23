@@ -4,7 +4,7 @@
  * panel that compares `hass` by identity sees what it would see in Home Assistant. `connection` can be scripted to drop and
  * return for reconnect demos; `callWS` answers only the message types a specimen registered with `onWS`. */
 import type { HassConnection, HomeAssistant } from "../src/ha/types.ts";
-import { HA_THEMES, describeTheme, type ThemeName } from "./ha-theme.ts";
+import { HA_THEMES, describeTheme, type ThemeName } from "../src/harness/ha-theme.ts";
 
 type ConnectionEvent = "ready" | "disconnected" | "reconnect-error";
 type ConnectionListener = (connection: HassConnection, data?: unknown) => void;
