@@ -3,7 +3,7 @@
  * perf-check.mjs. */
 
 /** The one-minute load average (this host has 16 threads) above which a cell's wall-clock numbers are PROVISIONAL, i.e. not blamed on the toolkit.
- * This host's normal state is 15-25 (nphil, 2026-10-02: a quiet window is never coming), so the default of 64 judges at normal load; the load is
+ * This host's normal state is 15-25 (Nphil, 2026-10-02: a quiet window is never coming), so the default of 64 judges at normal load; the load is
  * recorded and printed for every cell. `PERF_MAX_LOAD=8` brings back the old "quiet host only" rule. */
 export const DEFAULT_LOAD_LIMIT = 64;
 

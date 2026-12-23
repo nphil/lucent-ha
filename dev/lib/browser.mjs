@@ -1,6 +1,6 @@
 /** Browser helpers shared by dev/shot.mjs, dev/screenshots.mjs and the perf checks. Node only; run through `scripts/lu-browser`.
  *
- * The browser is the SHARED Chromium (CDP 127.0.0.1:43977) that nphil watches: every run opens ONE tab of its own, closes it in a
+ * The browser is the SHARED Chromium (CDP 127.0.0.1:43977) that Nphil watches: every run opens ONE tab of its own, closes it in a
  * `finally` (and by a watchdog if a page wedges), and never touches another tab. */
 import { chromium } from "playwright-core";
 import devices from "../devices.json" with { type: "json" };

@@ -1,5 +1,5 @@
 /** Whole stories on one fake history: the real tab history, layer manager and navigator working together, the way a
- * Kestrel panel uses them. Each test is something nphil does with his thumb or his keyboard. */
+ * Kestrel panel uses them. Each test is something Nphil does with his thumb or his keyboard. */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { shouldEscapeNavigateBack } from "../src/ha/escape.ts";

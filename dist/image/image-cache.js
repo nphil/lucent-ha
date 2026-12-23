@@ -1,4 +1,4 @@
-/* Idea and structure from nphil's KibbleOS kibble-card `src/lib/image-cache.ts` (MIT, same owner): reference-counted object URLs, so a picture still on screen is never revoked. Rewritten around a lease and an injected fetcher. */
+/* Idea and structure from Nphil's KibbleOS kibble-card `src/lib/image-cache.ts` (MIT, same owner): reference-counted object URLs, so a picture still on screen is never revoked. Rewritten around a lease and an injected fetcher. */
 /** Downloads pictures that need authentication (`<img>` cannot send a Bearer token) once each, keeps them as
  * object URLs, and counts who is showing them. An object URL is revoked only after its LAST holder released it
  * and the idle limit is exceeded, so a picture still on screen never loses its source.

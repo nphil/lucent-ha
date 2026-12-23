@@ -73,7 +73,7 @@ export class MockHa {
         "sensor.outdoor_temperature": { state: "18.4", attributes: { friendly_name: "Outdoor temperature", unit_of_measurement: "°C" } },
         "camera.backyard": { state: "streaming", attributes: { friendly_name: "Backyard camera" } },
       },
-      user: { is_admin: true, name: "nphil" },
+      user: { is_admin: true, name: "Nphil" },
       panelUrl: "harness",
     };
   }

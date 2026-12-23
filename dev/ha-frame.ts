@@ -38,7 +38,7 @@ const FOOTER: SidebarItem[] = [
   { label: "Developer tools", icon: "console", path: "/developer-tools" },
   { label: "Settings", icon: "cog", path: "/config" },
   { label: "Notifications", icon: "bell" },
-  { label: "nphil", icon: "account-circle", path: "/profile" },
+  { label: "Nphil", icon: "account-circle", path: "/profile" },
 ];
 
 const icon = (name: string): TemplateResult => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d=${MDI_PATHS[name] ?? ""}></path></svg>`;

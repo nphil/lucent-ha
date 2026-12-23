@@ -1,4 +1,4 @@
-/* Idea and structure from nphil's KibbleOS kibble-card `src/lib/image-cache.ts` (MIT, same owner): reference-counted object URLs, so a picture still on screen is never revoked. Rewritten around a lease and an injected fetcher. */
+/* Idea and structure from Nphil's KibbleOS kibble-card `src/lib/image-cache.ts` (MIT, same owner): reference-counted object URLs, so a picture still on screen is never revoked. Rewritten around a lease and an injected fetcher. */
 
 /** How the cache downloads a picture: Home Assistant's `hass.fetchWithAuth(url)` or any `fetch`-like function. */
 export type ImageFetcher = (url: string) => Promise<Response>;
