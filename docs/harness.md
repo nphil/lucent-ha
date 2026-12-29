@@ -71,7 +71,7 @@ The toolbar changes the same things live and keeps the URL in step (no new histo
 ## Adding a specimen
 
 Create `dev/specimens/<area>.ts` (the types are in `dev/specimen-types.ts`), then rebuild. The toolkit is registered with the prefix `spec` (through `defineLucent({ prefix: "spec" })` from `src/index.ts`, like a consumer does; a banner lists any element a barrel
-exports that `ALL_ELEMENTS` forgot), so write the tags directly.
+exports that `ALL_ELEMENTS` forgot; elements that are left out on purpose, named in `OPT_IN` in `dev/harness.ts`, are registered without it), so write the tags directly.
 
 ```ts
 import { html } from "lit";

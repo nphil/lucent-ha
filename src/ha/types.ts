@@ -32,6 +32,10 @@ export interface HomeAssistant {
   callWS?<T = unknown>(message: Record<string, unknown>): Promise<T>;
   hassUrl?(path?: string): string;
   states?: Record<string, { state: string; attributes: Record<string, unknown> }>;
+  /** The entity registry as the frontend keeps it: `platform` is the integration that made the entity. */
+  entities?: Record<string, { platform?: string } | undefined>;
+  /** `fetch` against Home Assistant with the signed-in user's token. */
+  fetchWithAuth?(path: string, init?: RequestInit): Promise<Response>;
   user?: { is_admin?: boolean; name?: string };
   panelUrl?: string;
 }

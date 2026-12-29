@@ -181,7 +181,7 @@ One of a few words: a recessed tray in which the picked option is raised. Option
 
 | Property | Meaning |
 |---|---|
-| `options` | `{ value, label, icon? }[]` (a property) |
+| `options` | `{ value, label, icon?, picture?, color? }[]` (a property) |
 | `value` | The picked value. Follows the pick at once |
 | `label` | Names the group for screen readers |
 | `disabled` | boolean |
@@ -189,6 +189,15 @@ One of a few words: a recessed tray in which the picked option is raised. Option
 | `as` | `radio` (default) or `tab`, when the choice switches what is shown below |
 
 Event: `lu-change` with `detail: { value }` (a string).
+
+**Faces:** an option with a `picture` (an image address) shows it as a round 28px face before the label, with a 2px ring in `color` when `color` is given. An option with a `color` and no `picture` shows its `icon` in the same round face, tinted with that colour. Options with neither look as before.
+
+```js
+who.options = [
+  { value: "miso", label: "Miso", picture: "/local/cats/miso.jpg", color: "#e8a13c" },
+  { value: "both", label: "Both", icon: "mdi:paw", color: "#6b8afd" },
+];
+```
 
 ## `lu-setting`
 

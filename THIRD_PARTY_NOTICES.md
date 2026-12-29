@@ -2,6 +2,7 @@
 
 `lucent-ha` is MIT-licensed (see `LICENSE`). A small number of source files are derived from Music Assistant's frontend and remain under the
 Apache License 2.0 (`LICENSES/Apache-2.0.txt`). Each such file starts with a header comment naming its upstream file and what was changed.
+One file follows code from Scrypted, under the ISC licence (below).
 
 ## Music Assistant frontend
 
@@ -27,6 +28,21 @@ Derived files (upstream file -> file here -> change):
 <!-- /DERIVED-FILES -->
 
 Not copied: the Music Assistant name, logo, icons, `src/assets`, fonts or the `shared-icons` set. Thresholds and numbers (for example a 600 ms long press or a 10 px swipe slop) are ideas, not code, and carry no notice.
+
+## Scrypted
+
+The signalling session in `src/live/scrypted.ts` (shipped as `dist/live/scrypted.js`) follows `common/src/rtc-signaling.ts` of
+https://github.com/koush/scrypted, reduced to what a viewer needs. `@scrypted/client` itself is not included: a card installs it.
+
+ISC License, Copyright (c) Koushik Dutta
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the
+above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY
+DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ## Development-only assets (the dev harness; none of this is shipped in `dist/` or needed by a consumer)
 

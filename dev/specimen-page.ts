@@ -28,6 +28,7 @@ const GROUPS: Record<string, string> = {
   grid: "Grids",
   image: "Images",
   audio: "Audio",
+  live: "Live camera",
 };
 
 /** The toolkit's token and profile provider, registered under the harness prefix (`spec`). Its job is to wrap every specimen. */

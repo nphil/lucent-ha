@@ -1,2 +1,2 @@
 /** The toolkit version. `scripts/build.mjs` and the tests check it against package.json. */
-export declare const VERSION = "0.2.0";
+export declare const VERSION = "0.3.0";

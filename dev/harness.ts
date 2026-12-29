@@ -17,6 +17,9 @@ import { HxCell, HxPage } from "./specimen-page.ts";
 /** Home Assistant's `narrow`: the viewport is 870px wide or less (src/layouts/home-assistant-main.ts). */
 const NARROW_QUERY = "(max-width: 870px)";
 
+/** Elements left out of `ALL_ELEMENTS` on purpose (a card imports their area itself, so others pay nothing). */
+const OPT_IN = ["live"];
+
 /** A toolkit element class: has a non-empty static `luName`. The area barrels export classes, helpers and types alike. */
 function isElementClass(value: unknown): value is LuElementClass {
   if (typeof value !== "function") return false;
@@ -90,10 +93,9 @@ async function main(): Promise<void> {
       const registry = (entry.defineLucent as typeof defineLucent)({ prefix: "spec" });
       lu.registry = registry;
       const missing = [...scanned].filter(({ luName }) => registry.tags[luName] === undefined);
-      if (missing.length > 0) {
-        lu.problems.push({ file: "src/all.ts", message: `ALL_ELEMENTS lacks ${missing.map(({ luName }) => luName).join(", ")} (a barrel exports them); the harness registered them anyway` });
-        defineElements("spec", missing);
-      }
+      const forgotten = missing.filter(({ luName }) => !OPT_IN.includes(luName));
+      if (forgotten.length > 0) lu.problems.push({ file: "src/all.ts", message: `ALL_ELEMENTS lacks ${forgotten.map(({ luName }) => luName).join(", ")} (a barrel exports them); the harness registered them anyway` });
+      if (missing.length > 0) defineElements("spec", missing);
     } else if (scanned.size > 0) {
       lu.registry = defineElements("spec", [...scanned]);
     }

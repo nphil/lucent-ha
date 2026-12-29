@@ -20,7 +20,7 @@ export interface Specimen {
   id: string;
   title: string;
   /** Section of the specimen page. */
-  group: "ha" | "shell" | "view" | "sheet" | "grid" | "image" | "state" | "controls" | "audio" | "content";
+  group: "ha" | "shell" | "view" | "sheet" | "grid" | "image" | "state" | "controls" | "audio" | "content" | "live";
   /** Rendered inside a `spec-lu-root` cell: tokens, profile and container queries are live. Use real content,
    * every variant/state of the element that exists (rest, selected, disabled, loading, error, long text, RTL-safe). */
   render(ctx: SpecimenContext): TemplateResult;

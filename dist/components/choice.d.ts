@@ -4,6 +4,10 @@ export interface LuChoiceOption {
     label: string;
     /** `mdi:name` or SVG path data, before the label. */
     icon?: string;
+    /** Image address: a round face before the label, instead of the icon. */
+    picture?: string;
+    /** CSS colour: the ring around the face; without a `picture` the icon is drawn tinted with it in the same face. */
+    color?: string;
 }
 /** One of a few options in a recessed tray; the picked one is raised. Options are as wide as their words need, so
  * five short ones fit on a phone; when the words do not fit, the tray wraps to a second row (it never clips or
@@ -45,6 +49,8 @@ export declare class LuChoice extends LuElement {
     constructor();
     private choose;
     private onKeydown;
+    /** What goes before the label: a round face for an option with a picture or a colour, else the plain icon. */
+    private lead;
     render(): import("lit-html").TemplateResult<1>;
     static styles: import("lit").CSSResult[];
 }

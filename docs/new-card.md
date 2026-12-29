@@ -14,7 +14,7 @@ Four files, then `npm install`. Rename `my` / `my-card` to your card's name (the
     "shots": "lucent-card shots dev/harness.ts --cdp ${CDP:-http://127.0.0.1:9222} --out shots",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": { "lit": "^3.2.1", "lucent-ha": "github:nphil/lucent-ha#v0.2.0" },
+  "dependencies": { "lit": "^3.2.1", "lucent-ha": "github:nphil/lucent-ha#v0.3.0" },
   "devDependencies": { "@mdi/js": "^7.4.47", "esbuild": "^0.25.0", "typescript": "^5.9.3" }
 }
 ```
@@ -145,5 +145,6 @@ mountHarness({
 | A settings row around any of these | `lu-setting` (`stack` for sliders and choices) |
 | Status or a filter | `lu-chip` |
 | Loading, empty, error | `lu-state` ([content](api/content.md)) |
+| A camera's live picture | `lu-live`, imported from `lucent-ha/live` ([live](api/live.md)) |
 
 Every change to a device goes through one `Ops`, so nothing fails silently. Details: [controls](api/controls.md), [sheet](api/sheet.md).

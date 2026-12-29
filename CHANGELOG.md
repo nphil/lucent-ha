@@ -2,6 +2,15 @@
 
 All notable changes to `lucent-ha`. Versions follow [semver](https://semver.org/); every release is a git tag `vX.Y.Z` with GitHub Release notes.
 
+## 0.3.0 - 2026-12-29
+
+A camera's live picture, and faces on a choice. Backwards compatible.
+
+- **`lu-live`** (`lucent-ha/live`): a camera's live picture with as little delay as the camera allows (Scrypted's WebRTC, else Home Assistant's own stream, else the camera's picture again and again), part of the picture shown with a gliding `area`, reconnecting, and nothing running off screen. Not in the main entry, so other cards pay nothing. Guide: `docs/api/live.md`.
+- **`lucent-ha/live/scrypted`**: its Scrypted part, which a card loads as its own file. `@scrypted/client` 1.3.26 is an optional peer dependency; `lucent-card build` and `dev` bundle it without extra flags.
+- **`lu-choice`**: an option may carry a `picture` or a `color`, shown as a round face.
+- The `HomeAssistant` type gains `entities` and `fetchWithAuth`.
+
 ## 0.2.0 - 2026-12-23
 
 Everything a new card needs. Backwards compatible.

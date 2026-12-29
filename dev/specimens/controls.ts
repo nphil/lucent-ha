@@ -20,6 +20,13 @@ const PLACES = [
 ];
 const PHOTO = "linear-gradient(135deg,#3b6b4a 0%,#c9b27c 45%,#4a5c8a 100%)";
 
+const face = (tone: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><rect width="28" height="28" fill="${tone}"/><path d="M6 12 5 4l7 4h4l7-4-1 8c2 8-4 12-8 12S4 20 6 12z" fill="#fff" opacity=".85"/></svg>`)}`;
+const WHO = [
+  { value: "miso", label: "Miso", picture: face("#a8662a"), color: "#e8a13c" },
+  { value: "nori", label: "Nori", picture: face("#3d4a63") },
+  { value: "both", label: "Both", icon: "mdi:paw", color: "#6b8afd" },
+];
+
 const TIME_RANGES = [
   { value: "day", label: "Day" },
   { value: "week", label: "Week" },
@@ -238,11 +245,12 @@ export const specimens: Specimen[] = [
   },
   {
     id: "choice",
-    title: "Choice: five short, icons, wrapping, busy, disabled, tabs",
+    title: "Choice: five short, icons, faces, wrapping, busy, disabled, tabs",
     group: "controls",
     render: () => html`<div data-spec="choice" style="display:grid;gap:var(--lu-space-3)">
       <spec-lu-choice label="Mode" .options=${MODES} value="auto"></spec-lu-choice>
       <spec-lu-choice label="Where" .options=${PLACES} value="rooms"></spec-lu-choice>
+      <spec-lu-choice label="Who (faces)" .options=${WHO} value="miso"></spec-lu-choice>
       <div style="max-width:220px"><spec-lu-choice label="Where (narrow)" .options=${PLACES} value="zone"></spec-lu-choice></div>
       <spec-lu-choice label="Mode (busy)" .options=${MODES} value="boost" busy></spec-lu-choice>
       <spec-lu-choice label="Mode (unavailable)" .options=${MODES} value="quiet" disabled></spec-lu-choice>

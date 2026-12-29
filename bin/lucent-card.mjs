@@ -7,6 +7,7 @@ import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
+import { SCRYPTED_BROWSER } from "./scrypted-browser.mjs";
 
 const HELP = `lucent-card build <entry.ts> <outfile> [--also <path> ...] [--check]
 lucent-card dev <harness.ts> [--port 8770]
@@ -45,7 +46,7 @@ function fromCard(entry, name) {
   return createRequire(resolve(entry))(name);
 }
 
-const bundleOptions = (entry) => ({ entryPoints: [resolve(entry)], bundle: true, format: "esm", target: "es2022", platform: "browser", charset: "utf8" });
+const bundleOptions = (entry) => ({ entryPoints: [resolve(entry)], bundle: true, format: "esm", target: "es2022", platform: "browser", charset: "utf8", ...SCRYPTED_BROWSER });
 
 // ---- build -------------------------------------------------------------------------------------------------------
 
@@ -128,14 +129,15 @@ async function serve(entry, { port, watch }) {
   let first = true;
   let ready;
   const built = new Promise((done, fail) => (ready = { done, fail }));
+  const bundle = bundleOptions(entry);
   const context = await esbuild.context({
-    ...bundleOptions(entry),
+    ...bundle,
     outfile: resolve("harness.js"),
     sourcemap: true,
     write: false,
     metafile: true,
     logLevel: "warning",
-    plugins: [{
+    plugins: [...bundle.plugins, {
       name: "lucent-card",
       setup(build) {
         build.onEnd(async (result) => {
